@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Catálogo de PCs armadas, servicios de mantenimiento y calculadora de consumo en Watts de CLPQ Tech.">
+  <title>Catálogo y Calculadora de Watts | CLPQ Tech</title>
+
+  <link rel="icon" type="image/webp" href="img/favicon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- NavBar -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-3" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-cpu-fill text-mint me-2"></i>CLPQ <span class="text-mint">Tech</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+          aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="catalogo.html" aria-current="page">Catálogo y Watts</a></li>
+            <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="recursos.html">Guías y FAQ</a></li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-mint btn-sm px-3 py-2" href="contacto.html"><i
+                  class="bi bi-wrench-adjustable me-1"></i>Solicitar Soporte</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section py-5">
+      <div class="container">
+        <div class="row align-items-center gy-3">
+          <div class="col-lg-8">
+            <span class="hero-badge mb-3"><i class="bi bi-grid-fill"></i> Hardware y Mantenimiento</span>
+            <h1 class="display-5 fw-bold mb-2">Catálogo y <span class="text-mint">Calculadora de Watts</span></h1>
+            <p class="lead text-secondary-custom mb-0">
+              Compara nuestras 6 opciones principales de armado y soporte técnico, o calcula la fuente de poder ideal
+              para tu PC.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <div class="d-inline-flex align-items-center gap-2 p-2 rounded-3"
+              style="background-color: var(--bg-card); border: 1px solid var(--border-subtle);">
+              <span class="small text-secondary-custom px-2">Moneda:</span>
+              <div class="btn-group" role="group" aria-label="Selector de moneda">
+                <button type="button" class="btn btn-sm btn-moneda" data-moneda="USD">USD ($us)</button>
+                <button type="button" class="btn btn-sm btn-moneda" data-moneda="BOB">Bs.</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- modal -->
+        <div id="alertaTipoCambio" class="alert alert-warning d-none mt-4 mb-0 d-flex align-items-center gap-2"
+          role="alert">
+          <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+          <div class="small">
+            <strong>Tipo de cambio referencial:</strong> El monto en bolivianos (Bs.) se calcula con una tasa aproximada
+            y <strong>podría no coincidir con el tipo de cambio actual del mercado</strong>. Confirma el precio final al
+            cotizar.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- cards -->
+    <section class="py-5">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <h2 class="h3 fw-bold mb-0">Equipos y Servicios</h2>
+          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filtros de catálogo">
+            <button type="button" class="btn btn-mint btn-sm btn-filtro" data-filtro="todos">Todos (6)</button>
+            <button type="button" class="btn btn-outline-mint btn-sm btn-filtro" data-filtro="pc">Armados de PC</button>
+            <button type="button" class="btn btn-outline-mint btn-sm btn-filtro" data-filtro="servicio">Servicio
+              Técnico</button>
+          </div>
+        </div>
+        <div id="catalogoGrid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <section id="calculadora-watts" class="py-5 bg-surface border-top"
+      style="border-color: var(--border-subtle) !important;">
+      <div class="container">
+        <div class="row g-4 align-items-center justify-content-center">
+          <div class="col-lg-7">
+            <span class="hero-badge mb-3"><i class="bi bi-lightning-charge-fill"></i> Herramienta Interactiva</span>
+            <h2 class="h3 fw-bold mb-2">Calculadora de Fuente de Poder (Watts)</h2>
+            <p class="text-secondary-custom mb-4">
+              Selecciona tu procesador, tarjeta gráfica y cantidad de discos para estimar el consumo real (TDP + 25% de
+              margen de seguridad).
+            </p>
+
+            <div class="card-custom p-4">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="selectCpu" class="form-label small fw-semibold">Procesador (CPU)</label>
+                  <select id="selectCpu" class="form-select bg-dark text-white border-secondary"></select>
+                </div>
+                <div class="col-md-6">
+                  <label for="selectGpu" class="form-label small fw-semibold">Tarjeta Gráfica (GPU)</label>
+                  <select id="selectGpu" class="form-select bg-dark text-white border-secondary"></select>
+                </div>
+                <div class="col-md-6">
+                  <label for="inputDiscos" class="form-label small fw-semibold">Cantidad de SSD / HDD (max 6)</label>
+                  <div class="input-group">
+                    <button type="button" id="btnRestarDiscos" class="btn btn-outline-secondary text-white">−</button>
+                    <input type="number" id="inputDiscos"
+                      class="form-control bg-dark text-white border-secondary text-center" value="1" min="1" max="6">
+                    <button type="button" id="btnSumarDiscos" class="btn btn-outline-secondary text-white">+</button>
+                  </div>
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                  <button type="button" id="btnCalcularWatts" class="btn btn-mint w-100">
+                    <i class="bi bi-calculator me-1"></i>Calcular Fuente
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-lg-5">
+            <div class="card-custom p-4 text-center">
+              <p class="small text-secondary-custom mb-1">Consumo estimado del sistema</p>
+              <div id="wattsEstimados" class="display-5 fw-bold text-white mb-3">-- W</div>
+              <div class="p-3 rounded-3 mb-3"
+                style="background-color: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.3);">
+                <p class="small text-secondary-custom mb-1">Fuente de poder recomendada:</p>
+                <div id="psuRecomendada" class="h4 fw-bold text-mint mb-0">Calcula tu armado</div>
+              </div>
+              <p class="small text-secondary-custom mb-0">
+                Incluye base de placa madre, RAM, ventiladores y un 25% de margen para eficiencia óptima.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Detalles del Catálogo -->
+  <div class="modal fade" id="modalDetalle" tabindex="-1" aria-labelledby="modalDetalleTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content text-white"
+        style="background-color: var(--bg-card); border: 1px solid var(--border-subtle);">
+        <div class="modal-header border-secondary">
+          <h3 class="modal-title h5 fw-bold text-mint" id="modalDetalleTitulo">Detalles</h3>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4 align-items-center">
+            <div class="col-md-5">
+              <img id="modalDetalleImg" src="" alt="" class="img-fluid rounded-3 w-100"
+                style="height: 220px; object-fit: cover;">
+            </div>
+            <div class="col-md-7">
+              <span id="modalDetalleGama" class="badge bg-success mb-2"></span>
+              <p id="modalDetallePrecio" class="h4 fw-bold text-mint mb-2"></p>
+              <p id="modalDetalleResumen" class="small text-secondary-custom mb-3"></p>
+              <h4 class="h6 fw-bold text-white">Especificaciones / Incluye:</h4>
+              <ul id="modalDetalleLista" class="small text-secondary-custom ps-3 mb-3"></ul>
+              <p id="modalDetalleGarantia" class="small text-mint mb-0"></p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cerrar</button>
+          <a id="btnModalCotizar" href="contacto.html" class="btn btn-mint btn-sm">Cotizar o Solicitar</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="footer-custom py-4">
+      <div class="container">
+        <div class="row gy-3 align-items-center">
+          <div class="col-md-4 text-center text-md-start">
+            <span class="fw-bold text-white">CLPQ <span class="text-mint">Tech</span></span>
+            <p class="small mb-0 mt-1">Armado de PC y Servicio Técnico Especializado.</p>
+          </div>
+          <div class="col-md-4 text-center">
+            <p class="small mb-0"><i class="bi bi-telephone-fill text-mint me-1"></i> Atención:
+              <strong>65178987</strong>
+            </p>
+            <p class="small mb-0">Servicio a domicilio y taller</p>
+          </div>
+          <div class="col-md-4 text-center text-md-end">
+            <a href="index.html" class="me-3 small">Inicio</a>
+            <a href="catalogo.html" class="me-3 small">Catálogo</a>
+            <a href="contacto.html" class="small">Contacto</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
