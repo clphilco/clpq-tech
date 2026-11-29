@@ -297,3 +297,74 @@ input[type=number] {
     -moz-appearance: textfield;
     appearance: textfield;
 }
+
+/* modo claro */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-dark: #f4f7f9;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-subtle: #cbd5e1;
+  --accent-mint: #16a34a;
+}
+
+[data-theme="light"] body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+}
+
+[data-theme="light"] .navbar-custom {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+[data-theme="light"] .navbar-brand,
+[data-theme="light"] .text-white {
+  color: var(--text-main) !important;
+}
+
+[data-theme="light"] .bg-dark,
+[data-theme="light"] .modal-content {
+  background-color: #ffffff !important;
+  color: var(--text-main) !important;
+}
+
+[data-theme="light"] .form-control.bg-dark,
+[data-theme="light"] .form-select.bg-dark {
+  background-color: #f8fafc !important;
+  color: var(--text-main) !important;
+  border-color: #cbd5e1 !important;
+}
+
+[data-theme="light"] .card-custom,
+[data-theme="light"] .card-pro {
+  background-color: #ffffff;
+  border-color: var(--border-subtle);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .card-pro-img-wrap {
+  background-color: #e2e8f0;
+}
+
+[data-theme="light"] .btn-mint {
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .btn-outline-light,
+[data-theme="light"] .btn-outline-secondary.text-white {
+  color: var(--text-main) !important;
+  border-color: #94a3b8 !important;
+}
+
+[data-theme="light"] .accordion-item,
+[data-theme="light"] .accordion-button {
+  background-color: #ffffff !important;
+  color: var(--text-main) !important;
+}
+
+[data-theme="light"] .navbar-toggler {
+  filter: invert(1);
+}
