@@ -2,6 +2,8 @@ let filtroActual = "todos";
 
 document.addEventListener("DOMContentLoaded", async () => {
 
+  inicializarTema();
+
   await actualizarTipoCambio();
 
   inicializarSelectorMoneda();
@@ -19,6 +21,38 @@ document.addEventListener("DOMContentLoaded", async () => {
     inicializarFormularioSoporte();
   }
 });
+
+/* modo claro */
+function inicializarTema() {
+  const html = document.documentElement;
+  const btnTema = document.getElementById("btnTema");
+  const iconoTema = document.getElementById("iconoTema");
+
+  const aplicarTema = (tema) => {
+    html.setAttribute("data-theme", tema);
+    localStorage.setItem("clpq_tema", tema);
+
+    if (iconoTema && btnTema) {
+      if (tema === "light") {
+        iconoTema.className = "bi bi-moon-stars-fill";
+        btnTema.title = "Cambiar a modo oscuro";
+      } else {
+        iconoTema.className = "bi bi-sun-fill";
+        btnTema.title = "Cambiar a modo claro";
+      }
+    }
+  };
+
+  const temaGuardado = localStorage.getItem("clpq_tema") || "dark";
+  aplicarTema(temaGuardado);
+
+  if (btnTema) {
+    btnTema.addEventListener("click", () => {
+      const actual = html.getAttribute("data-theme") === "light" ? "light" : "dark";
+      aplicarTema(actual === "light" ? "dark" : "light");
+    });
+  }
+}
 
 /* Selector de Moneda (USD / Bs.) + Aviso */
 function inicializarSelectorMoneda() {
